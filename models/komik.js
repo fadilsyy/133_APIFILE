@@ -28,6 +28,13 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "komik",
         timestamps: true
     });
-
+    Komik.associate = (models) => {
+        Komik.belongsTo(models.Genre, {
+            through: "komik_genre",
+            foreignKey: "komik_id",
+            otherKey: "genre_id",
+            as: "genre"
+        });
+    }
     return Komik;
 };
